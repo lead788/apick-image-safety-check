@@ -1,0 +1,25 @@
+{
+  "name": "apick-image-safety-check",
+  "version": "1.0.0",
+  "description": "이미지 유해성 점검 — 업로드 대기 이미지가 유해(선정적) 콘텐츠인지 일괄 점검해 걸러냅니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "image-safety-check": "bin/image-safety-check.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/image-safety-check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "moderation",
+    "image"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

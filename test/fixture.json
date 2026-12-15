@@ -1,0 +1,28 @@
+{
+  "sampleKind": "file",
+  "sampleFile": "sample.jpg",
+  "sampleOptions": {},
+  "mock": {
+    "/rest/nsfw_detection": {
+      "nsfw": false,
+      "score": 0.02,
+      "cost": 10
+    }
+  },
+  "expect": {
+    "유해 판정": "N"
+  },
+  "expectedRows": [
+    {
+      "입력값": "sample.jpg",
+      "유해 판정": "N",
+      "점수": 0.02,
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/nsfw_detection"
+  ],
+  "expectedFirstParams": {}
+}

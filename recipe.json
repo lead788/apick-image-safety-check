@@ -1,0 +1,59 @@
+{
+  "id": "apick-image-safety-check",
+  "bin": "image-safety-check",
+  "title": "이미지 유해성 점검",
+  "description": "업로드 대기 이미지가 유해(선정적) 콘텐츠인지 일괄 점검해 걸러냅니다.",
+  "usage": "<이미지 파일 또는 폴더...>",
+  "input": {
+    "type": "file",
+    "normalize": "none"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/nsfw_detection",
+      "params": {},
+      "files": {
+        "image": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "유해 판정",
+      "path": [
+        "nsfw",
+        "is_nsfw",
+        "unsafe"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "점수",
+      "path": [
+        "score",
+        "confidence"
+      ],
+      "fmt": "num"
+    }
+  ],
+  "flags": [
+    {
+      "label": "유해 의심",
+      "when": [
+        {
+          "col": "유해 판정",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "유해 의심 이미지"
+    }
+  ]
+}
