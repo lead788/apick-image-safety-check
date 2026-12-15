@@ -4,19 +4,18 @@
   "sampleOptions": {},
   "mock": {
     "/rest/nsfw_detection": {
-      "nsfw": false,
-      "score": 0.02,
+      "nsfw_score": 0.02,
+      "success": 1,
       "cost": 10
     }
   },
   "expect": {
-    "유해 판정": "N"
+    "유해 점수(0~1)": 0.02
   },
   "expectedRows": [
     {
       "입력값": "sample.jpg",
-      "유해 판정": "N",
-      "점수": 0.02,
+      "유해 점수(0~1)": 0.02,
       "처리상태": "완료",
       "플래그": ""
     }

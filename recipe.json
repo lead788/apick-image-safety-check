@@ -21,17 +21,9 @@
   ],
   "columns": [
     {
-      "name": "유해 판정",
+      "name": "유해 점수(0~1)",
       "path": [
-        "nsfw",
-        "is_nsfw",
-        "unsafe"
-      ],
-      "fmt": "yn"
-    },
-    {
-      "name": "점수",
-      "path": [
+        "nsfw_score",
         "score",
         "confidence"
       ],
@@ -43,9 +35,9 @@
       "label": "유해 의심",
       "when": [
         {
-          "col": "유해 판정",
-          "op": "eq",
-          "value": "Y"
+          "col": "유해 점수(0~1)",
+          "op": "ge",
+          "value": 0.7
         }
       ]
     }
